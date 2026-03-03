@@ -1,9 +1,11 @@
 import Link from "next/link";
 
 async function getEvents() {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/events`, {
-        cache: "no-store",
-    });
+    const res = await fetch(
+        `${process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"}/api/events`,
+        { cache: "no-store" }
+    );
+
     return res.json();
 }
 
