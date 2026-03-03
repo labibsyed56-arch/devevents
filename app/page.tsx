@@ -1,10 +1,21 @@
 import Link from "next/link";
 
+import { headers } from "next/headers";
+
 async function getEvents() {
-    const res = await fetch(
-        `${process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"}/api/events`,
-        { cache: "no-store" }
-    );
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
+    if (!baseUrl) {
+        throw new Error("Base URL not defined");
+    }
+
+    const res = await fetch(`${baseUrl}/api/events`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) {
+        throw new Error("Failed to fetch events");
+    }
 
     return res.json();
 }
